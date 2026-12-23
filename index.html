@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="宥成 youcheng 的個人網站：競賽經歷、作品、技能與聯絡方式。" />
-    <meta name="theme-color" content="#fff7ec" />
+    <meta name="theme-color" content="#1b1512" />
+    <script>
+      // 在畫面出現前就決定深淺色，才不會閃一下。預設深色，有選過就用上次的
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#fff7ec'
+        }
+      } catch { /* 瀏覽器不給用 localStorage 就維持深色 */ }
+    </script>
     <title>宥成の個網</title>
     <link rel="icon" href="./image/icon1.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">

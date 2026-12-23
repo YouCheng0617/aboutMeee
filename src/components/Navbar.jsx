@@ -1,4 +1,5 @@
 import { formatClock, useActiveSection, useNow } from '../hooks'
+import ThemeToggle from './ThemeToggle'
 
 const LINKS = [
   { id: 'awards', label: '經歷' },
@@ -21,15 +22,17 @@ export default function Navbar() {
   return (
     <header className="nav">
       <div className="nav-in">
-        <a href="#home" className="brand">
+        <a href="#home" className="brand" aria-label="宥成，回到最上面">
           <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
             <circle cx="16" cy="16" r="14" fill="#fffdf7" stroke="#2a1f17" strokeWidth="2" />
             <circle cx="16" cy="16" r="10.5" fill="none" stroke="#e2cdb2" />
-            <path d="M16 5l3.6 11H12.4z" fill="#f0603c" />
-            <path d="M16 27l3.6-11H12.4z" fill="#2a1f17" />
+            <g className="needle">
+              <path d="M16 5l3.6 11H12.4z" fill="#f0603c" />
+              <path d="M16 27l3.6-11H12.4z" fill="#2a1f17" />
+            </g>
             <circle cx="16" cy="16" r="1.6" fill="#fffdf7" />
           </svg>
-          宥成
+          <span>宥成</span>
         </a>
         <Clock />
         <nav className="nav-links">
@@ -44,6 +47,7 @@ export default function Navbar() {
             </a>
           ))}
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   )

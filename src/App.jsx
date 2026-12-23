@@ -2,9 +2,10 @@ import { useEffect } from 'react'
 import './App.css'
 import Navbar from './components/Navbar'
 import { Hero, Awards, Projects, Skills, Friends, Contact, Footer } from './components/Sections'
-import { useTabTitle } from './hooks'
+import { useReveal, useTabTitle } from './hooks'
 
 export default function App() {
+  useReveal()
   useTabTitle('宥成の個網', '你怎麼拋棄我了:(')
 
   // 網址帶 #projects 之類的錨點時，等內容渲染完再捲過去

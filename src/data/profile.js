@@ -61,6 +61,28 @@ export const projects = [
     action: '前往網站',
   },
   {
+    title: '疆域骰戰',
+    role: '全端，獨立開發',
+    description:
+      '2 到 4 人連線的回合制擲骰遊戲。選一個國家、定下首都，向四周開墾，遇到對手就擲 d12 決勝負，' +
+      '首都被攻陷兩次就滅國。可以安裝到手機主畫面。',
+    tags: ['多人連線遊戲', 'Next.js'],
+    color: '#d64545',
+    url: 'https://jiangyu-dice-war.vercel.app/',
+    action: '開始玩',
+  },
+  {
+    title: '喵喵小窩',
+    role: '後端',
+    description:
+      '兩個人專屬的小遊戲合輯加聊天室。可以一起養貓、你畫我猜、玩默契大考驗，' +
+      '有情侶、閨蜜、兄弟三種模式。',
+    tags: ['共同開發', 'Supabase'],
+    color: '#f07fae',
+    url: 'https://meow-nest.github.io/',
+    action: '前往網站',
+  },
+  {
     title: 'aboutMeee',
     role: '全端，獨立開發',
     description: '就是你正在看的這個網站，部署在 GitHub Pages。',
@@ -76,25 +98,21 @@ export const skills = [
     title: '後端',
     description: '主力戰場',
     items: ['Node.js', 'TypeScript', 'PostgreSQL', 'Linux', 'Git'],
-    color: '#ffb020',
   },
   {
     title: '前端',
     description: '寫得出來，美感另計',
     items: ['Next.js', 'React', 'JavaScript', 'HTML', 'CSS', 'Vite'],
-    color: '#2f80ed',
   },
   {
     title: '語言',
     description: '會說、也愛說',
     items: ['中文', '日文'],
-    color: '#d9457a',
   },
   {
     title: '其他專長',
     description: '寫程式以外的我',
     items: ['社會科', '說故事', '料理', '唱歌'],
-    color: '#1f9d55',
   },
 ]
 

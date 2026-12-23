@@ -1,5 +1,7 @@
-/* ===== 全站顏色與基本設定：想換配色改這裡 ===== */
+/* ===== 全站顏色：想換配色改這裡 ===== */
+/* 淺色 */
 :root {
+  color-scheme: light;
   --bg: #fff7ec;
   --card: #fff;
   --paper: #fffdf7;
@@ -9,12 +11,53 @@
   --line-deep: #e2cdb2;
   --marker: #ffd84d;
   --ink-red: #b3261e;
-  --c: #ff7a1a; /* 主色，車票和便條紙會各自覆寫 */
+  --ink-blue: #2b5a8c;
+  --slash: #d92d20;
+  --dot: #785a3c24;
+  --shadow: #3c281466;
+  --tint: #000; /* 彩色文字往這個顏色靠，才夠清楚 */
+  --plate: #dcc19c;
+  --mountain: #f1dcbd;
+  --hill: #dfe9c9;
+  --tree: #b9d3a0;
+  --rail: #b9a48a;
+  --cloud: #fff;
+  --sun: #ffd84d;
+}
+
+/* 深色 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1b1512;
+  --card: #29211c;
+  --paper: #29211c;
+  --ink: #f4e9da;
+  --muted: #b8a797;
+  --line: #3b3029;
+  --line-deep: #57483c;
+  --marker: #7d5a12;
+  --ink-red: #ff8f7a;
+  --ink-blue: #93bce8;
+  --slash: #ff5a48;
+  --dot: #f4e9da14;
+  --shadow: #00000080;
+  --tint: #fff;
+  --plate: #64503f;
+  --mountain: #33291f;
+  --hill: #29301f;
+  --tree: #46553a;
+  --rail: #6b5a49;
+  --cloud: #3b322c;
+  --sun: #f3e6c4;
+}
+
+/* ===== 基本設定 ===== */
+:root {
+  --c: #ff7a1a; /* 主色，車票會各自覆寫 */
   --nav-h: 58px;
   --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --hand: 'LXGW WenKai TC', 'Klee One', 'DFKai-SB', 'Kaiti TC', cursive;
 
-  color-scheme: light;
   font-family: 'Noto Sans TC', -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   font-size: 17px;
   line-height: 1.6;
@@ -37,7 +80,12 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--bg) radial-gradient(circle, #785a3c24 1.2px, transparent 1.6px) 0 0 / 24px 24px;
+  background: var(--bg) radial-gradient(circle, var(--dot) 1.2px, transparent 1.6px) 0 0 / 24px 24px;
+}
+
+/* 技能區塊撐滿 100vw，會比扣掉捲軸的寬度多一點，在這裡裁掉 */
+#root {
+  overflow-x: clip;
 }
 
 h1, h2, h3, p, ul, dl, dd {

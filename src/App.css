@@ -22,10 +22,9 @@
 
 /* 由各自的 --c 算出深色（文字用）和淺色（底色用） */
 .ticket,
-.note,
 .btn {
-  --c-deep: color-mix(in srgb, var(--c) 68%, #000);
-  --c-soft: color-mix(in srgb, var(--c) 13%, #fff);
+  --c-deep: color-mix(in srgb, var(--c) 68%, var(--tint));
+  --c-soft: color-mix(in srgb, var(--c) 15%, var(--card));
 }
 
 .actions {
@@ -56,7 +55,8 @@
 .btn-primary {
   border-color: var(--c);
   background: var(--c);
-  box-shadow: 0 4px 0 var(--c-deep);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 68%, #000);
+  color: #2a1f17;
 }
 
 /* ============ 導覽列 ============ */
@@ -65,7 +65,7 @@
   top: 0;
   z-index: 10;
   border-bottom: 2px solid var(--line);
-  background: #fff7ecf2;
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
 }
 
 .nav-in {
@@ -118,7 +118,45 @@
 
 .nav-links a.is-active {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
+}
+
+/* 深淺色切換 */
+.theme-toggle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle svg {
+  width: 24px;
+  height: 24px;
+  animation: theme-in 0.4s var(--bounce);
+}
+
+.theme-toggle:hover svg {
+  color: var(--c);
+}
+
+@keyframes theme-in {
+  from { opacity: 0; rotate: -90deg; scale: 0.5; }
+}
+
+/* 星星只有深色才出現 */
+.stars {
+  display: none;
+}
+
+[data-theme='dark'] .stars {
+  display: inline;
 }
 
 /* ============ 首頁 ============ */
@@ -136,7 +174,6 @@
   top: 10px;
   left: 36%;
   width: 230px;
-  animation: bob 5s ease-in-out infinite;
 }
 
 @keyframes bob {
@@ -158,7 +195,7 @@
 /* 螢光筆 */
 .hero mark {
   padding: 0 4px;
-  background: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%);
+  background: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%) 0 0 / 100% 100% no-repeat;
   color: inherit;
 }
 
@@ -175,7 +212,7 @@
   border: 2.5px dashed var(--line-deep);
   border-radius: 24px;
   background: var(--card);
-  box-shadow: 0 14px 18px -12px #3c281466;
+  box-shadow: 0 14px 18px -12px var(--shadow);
   transform: rotate(2deg);
   transition: transform 0.3s var(--bounce);
 }
@@ -265,7 +302,7 @@
   height: 104px;
   border: 4px double;
   border-radius: 50%;
-  color: #2b5a8c;
+  color: var(--ink-blue);
   text-align: center;
   transform: rotate(8deg);
   transition: transform 0.3s var(--bounce);
@@ -320,7 +357,7 @@
   border-top: 10px solid var(--c);
   border-radius: 14px;
   background: var(--paper);
-  box-shadow: 0 1px 2px #3c28141a, 0 14px 18px -12px #3c281466;
+  box-shadow: 0 1px 2px #3c28141a, 0 14px 18px -12px var(--shadow);
   transition: transform 0.25s var(--bounce);
 }
 
@@ -411,56 +448,245 @@
   font-weight: 700;
 }
 
-/* ============ 技能（便條紙） ============ */
-.notes {
+/* ============ 技能（平板列車） ============ */
+.sk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.sk-head h2 {
+  margin: 0;
+}
+
+.sk-toggle {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px 20px;
-  padding-top: 12px;
+  place-items: center;
+  width: 64px;
+  height: 44px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
 }
 
-.note {
+.sk-toggle svg {
+  width: 52px;
+  transition: transform 0.2s var(--bounce);
+}
+
+.sk-toggle:hover svg {
+  transform: scale(1.1);
+}
+
+/* 撐滿整個視窗寬度，左右兩端淡出 */
+.sk-view {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+}
+
+.sk-row {
+  border-bottom: 3px solid var(--line-deep); /* 軌道 */
+}
+
+.sk-row + .sk-row {
+  margin-top: 26px;
+}
+
+.sk-track {
+  display: flex;
+  width: max-content;
+  isolation: isolate;
+  /* 車速、間距和兩列的時間差由 useTrainRoute 計算，在 src/hooks.js */
+  animation: slide-right var(--lap, 40s) linear infinite;
+}
+
+/* 下面那列往左跑：車頭離開上面之後才進來，輪子也反轉 */
+.sk-row--left .sk-track {
+  animation-name: slide-left;
+  animation-delay: var(--lag, 0s);
+}
+
+.sk-row--left .sk-list i {
+  animation-direction: reverse;
+}
+
+/* 滑鼠移上去或按「暫停」時停下來 */
+.sk-view:hover :is(.sk-track, i),
+.sk-view[data-paused='true'] :is(.sk-track, i) {
+  animation-play-state: paused;
+}
+
+@keyframes slide-left {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes slide-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.sk-list {
+  display: flex;
+  --base: 0.164em; /* 文字基線離行底的距離，跟字體有關 */
+  gap: 12px;
+  flex-shrink: 0;
+  width: var(--period, auto);
+  align-items: flex-end;
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* 往右跑的那列，第一個要在最右邊 */
+.sk-row--right .sk-list {
+  flex-direction: row-reverse;
+}
+
+/* 往左跑的那列用手寫體，基線比粗體高一點 */
+.sk-row--left .sk-list {
+  --base: 0.256em;
+  font-family: var(--hand);
+  font-weight: 400;
+}
+
+.sk-list li {
   position: relative;
-  padding: 26px 18px 20px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--c) 24%, #fffdf0);
-  box-shadow: 0 14px 16px -10px #3c281461;
-  transform: rotate(-1.6deg);
+  padding: 0 0.55em 24px;
 }
 
-.note:nth-child(2n) { transform: rotate(1.4deg); }
-.note:nth-child(3n) { transform: rotate(-0.6deg) translateY(5px); }
+.sk-group {
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 400;
+}
 
-/* 膠帶 */
-.note::before {
+/* 底座：上緣對齊文字基線，所以字是站在上面的 */
+.sk-list li::before {
   content: '';
   position: absolute;
-  top: -11px;
-  left: 50%;
-  width: 66px;
-  height: 22px;
-  background: #fff9;
-  box-shadow: 0 1px 2px #3c281424;
-  transform: translateX(-50%) rotate(-3deg);
+  right: 0;
+  bottom: calc(10px + var(--base));
+  left: 0;
+  z-index: -1;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--plate);
 }
 
-.note h3 {
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1.3;
+/* 底座之間的連結 */
+.sk-list li::after {
+  content: '';
+  position: absolute;
+  bottom: calc(15px + var(--base));
+  left: -12px;
+  width: 12px;
+  height: 4px;
+  background: var(--ink);
 }
 
-.note p {
-  margin-bottom: 10px;
-  color: #56473b;
-  font-size: 16px;
+/* 兩班車之間不相連 */
+.sk-row--right .sk-list li:last-child::after,
+.sk-row--left .sk-list li:first-child::after {
+  display: none;
 }
 
-.note li {
-  padding: 3px 0;
-  border-top: 1px solid #3c28142e;
-  font-size: 15px;
-  font-weight: 700;
+/* 車頭和底座一樣長 */
+.sk-list .sk-engine {
+  padding-inline: 0;
+}
+
+.sk-engine svg {
+  width: auto;
+  height: 1.45em;
+}
+
+/* 標誌也站在底座上 */
+.sk-icon {
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.35em;
+}
+
+.sk-row--left .sk-engine svg {
+  transform: scaleX(-1);
+}
+
+/* 車輪：中間的橫桿讓人看得出在轉，一圈約 63px，配合車速 */
+.sk-list i {
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(var(--bg), var(--bg)) center / 11px 2px no-repeat var(--ink);
+  animation: wheel 0.8s linear infinite;
+}
+
+.sk-list i:last-child {
+  right: 14px;
+  left: auto;
+}
+
+@keyframes wheel {
+  to { transform: rotate(360deg); }
+}
+
+/* 使用者關閉動態效果時：不跑，拿掉底座，文字自動換行 */
+@media (prefers-reduced-motion: reduce) {
+  .sk-toggle,
+  .sk-list[aria-hidden='true'],
+  .sk-list .sk-engine,
+  .sk-list i,
+  .sk-list li::before,
+  .sk-list li::after {
+    display: none;
+  }
+
+  .sk-view {
+    width: auto;
+    margin: 0;
+    mask-image: none;
+  }
+
+  .sk-row {
+    border: 0;
+  }
+
+  .sk-row + .sk-row {
+    margin-top: 0;
+  }
+
+  .sk-track {
+    width: auto;
+  }
+
+  .sk-list {
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    width: 100%;
+    font-size: 28px;
+  }
+
+  .sk-row--right .sk-list {
+    flex-direction: row;
+  }
+
+  .sk-list li {
+    padding: 0;
+  }
+
+  .sk-list li:has(.sk-group) {
+    width: 100%;
+    padding-top: 12px;
+  }
 }
 
 /* ============ 友站（行李吊牌） ============ */
@@ -523,7 +749,7 @@
   padding: 28px;
   border-radius: 6px;
   background: var(--paper);
-  box-shadow: 0 1px 2px #3c28141a, 0 14px 18px -12px #3c281466;
+  box-shadow: 0 1px 2px #3c28141a, 0 14px 18px -12px var(--shadow);
 }
 
 .pc-msg {
@@ -590,10 +816,77 @@
 
 .footer p {
   padding: 14px 20px 18px;
-  background: #dfe9c9;
-  color: #56473b;
+  background: var(--hill);
+  color: var(--muted);
   font-size: 14px;
   text-align: center;
+}
+
+/* ============ 動畫 ============ */
+/* 位移和縮放用 translate / scale，不用 transform，才不會蓋掉卡片原本的傾斜和 hover。
+   整段包在 no-preference 裡：使用者關閉動態效果時，內容會直接顯示 */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal:not(.is-in) {
+    opacity: 0;
+  }
+
+  .reveal.is-in,
+  .hero-text > * {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .hero-text > :nth-child(2) { --i: 1; }
+  .hero-text > :nth-child(3) { --i: 2; }
+  .hero-text > :nth-child(4) { --i: 3; }
+
+  /* 印章、郵票：等卡片出現後才蓋下去 */
+  .is-in .stamp,
+  .is-in .pc-stamp {
+    animation: stamp 0.45s var(--bounce) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 350ms);
+  }
+
+  .hero mark {
+    animation: marker 0.6s ease-out 0.7s both;
+  }
+
+  .id-card {
+    animation: rise 0.7s var(--bounce) 0.35s both;
+  }
+
+  .plane-trail {
+    animation: fly-in 1.4s ease-out 0.3s both, bob 5s ease-in-out 1.7s infinite;
+  }
+
+  .needle {
+    transform-origin: 16px 16px;
+    transition: transform 0.7s var(--bounce);
+  }
+
+  .brand:hover .needle {
+    transform: rotate(360deg);
+  }
+
+  .btn:hover:not(:active) {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 28px; }
+}
+
+@keyframes stamp {
+  from { opacity: 0; scale: 1.8; }
+}
+
+@keyframes marker {
+  from { background-size: 0 100%; }
+}
+
+@keyframes fly-in {
+  from { opacity: 0; translate: -90px 40px; }
 }
 
 /* ============ 平板、手機 ============ */
@@ -618,7 +911,6 @@
     max-width: 420px;
   }
 
-  .notes,
   .tags {
     grid-template-columns: 1fr 1fr;
   }
@@ -635,7 +927,7 @@
   }
 
   .nav-links a {
-    padding: 6px 9px;
+    padding: 6px 7px;
     font-size: 14px;
   }
 
@@ -669,8 +961,6 @@
   .tk-title { font-size: 23px; }
   .tk-bar { width: 56px; }
 
-  .notes { gap: 28px 14px; }
-
   .tags {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -691,6 +981,8 @@
   .scenery { height: 120px; }
 }
 
-@media (max-width: 359px) {
-  .nav-links a { padding: 6px; }
+/* 很窄的手機只留指南針，把位置讓給選單 */
+@media (max-width: 369px) {
+  .brand span { display: none; }
+  .nav-links a { padding: 6px 5px; }
 }
