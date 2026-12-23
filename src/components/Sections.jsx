@@ -1,18 +1,60 @@
-import { useRef } from 'react'
-import { TypeAnimation } from 'react-type-animation'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { GithubIcon } from './icons'
-import { profile, skills, projects, friends, socials } from '../data/profile'
+import Scenery from './Scenery'
+import { profile, awards, projects, skills, friends, socials } from '../data/profile'
 import { getAge, getGreeting, useNow } from '../hooks'
 
-// 打字動畫的內容：每個身分顯示 1.8 秒
-const ROLE_SEQUENCE = profile.roles.flatMap((role) => [role, 1800])
-
-function SectionHead({ eyebrow, title }) {
+function PlaneTrail() {
   return (
-    <div className="section-head reveal">
-      <p className="section-eyebrow">{eyebrow}</p>
-      <h2 className="section-title">{title}</h2>
+    <svg className="plane-trail" viewBox="0 0 260 110" aria-hidden="true">
+      <path
+        d="M4 98C60 96 96 70 122 48S186 14 214 20"
+        fill="none"
+        stroke="#c9b396"
+        strokeWidth="2.5"
+        strokeDasharray="2 9"
+        strokeLinecap="round"
+      />
+      <g transform="translate(206 4) rotate(-14 24 16)">
+        <path d="M2 17l34-5c6-1 11 1 11 4s-5 5-11 4z" fill="#2a1f17" />
+        <path d="M20 14L30 1h5l-4 13zM20 18l8 12h5l-3-12zM4 16L1 8h4l5 7z" fill="#f0603c" />
+      </g>
+    </svg>
+  )
+}
+
+// 首頁右邊的證件卡
+function IdCard() {
+  const fields = [
+    {
+      label: '學校',
+      value: (
+        <>
+          <a href={profile.school.url} target="_blank" rel="noreferrer">{profile.school.name}</a>{' '}
+          <a href={profile.department.url} target="_blank" rel="noreferrer">{profile.department.name}</a>
+        </>
+      ),
+    },
+    { label: '生日', value: `2007/06/17（${getAge(profile.birthday)} 歲，${profile.zodiac}）` },
+    { label: 'MBTI', value: profile.mbti },
+    { label: '旅行', value: profile.travel },
+  ]
+
+  return (
+    <div className="id-card">
+      <div className="id-head">
+        <img src={`${import.meta.env.BASE_URL}image/owo.jpg`} alt="宥成的頭像，一隻黃色小雞玩偶" />
+        <p className="id-name">
+          {profile.nameZh}
+          <span>{profile.name}</span>
+        </p>
+      </div>
+      <dl>
+        {fields.map((field) => (
+          <div key={field.label}>
+            <dt>{field.label}</dt>
+            <dd>{field.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }
@@ -21,71 +63,83 @@ export function Hero() {
   const now = useNow(60 * 1000) // 招呼語只需要每分鐘檢查一次
   return (
     <section id="home" className="hero">
-      <p className="hero-kicker hero-in" style={{ '--i': 0 }}>
-        <span className="dot" />
-        {getGreeting(now.getHours())}{profile.name}の自己紹介です。
-      </p>
-      <h1 className="hero-title hero-in" style={{ '--i': 1 }}>
-        <span className="gradient-text">{profile.name}</span>
-        <span className="hero-zh">{profile.nameZh}</span>
-      </h1>
-      <div className="hero-typing hero-in" style={{ '--i': 2 }}>
-        <span className="hero-typing-prefix">我是 </span>
-        <TypeAnimation sequence={ROLE_SEQUENCE} wrapper="span" repeat={Infinity} />
+      <PlaneTrail />
+      <div>
+        <p className="greeting hand">{getGreeting(now.getHours())}{profile.nameZh}の自己紹介です。</p>
+        <h1>
+          嗨，我是{profile.nameZh}，<br />
+          平常在寫<mark>後端</mark>。
+        </h1>
+        <p className="lead">{profile.intro}</p>
+        <div className="actions">
+          <a className="btn btn-primary" href="#projects">看看作品</a>
+          <a className="btn" href="#contact">聯絡我</a>
+        </div>
       </div>
-      <div className="btn-row hero-in" style={{ '--i': 3 }}>
-        <a className="btn btn-primary" href="#projects">
-          看看作品 <ArrowRight className="btn-arrow" size={18} />
-        </a>
-        <a className="btn btn-ghost" href="#contact">聯絡我</a>
-      </div>
-      <a href="#about" className="scroll-hint" aria-label="往下捲動" />
+      <IdCard />
     </section>
   )
 }
 
-export function About() {
-  const info = [
-    {
-      label: '學校',
-      value: (
-        <>
-          <a href={profile.school.url} target="_blank" rel="noreferrer">{profile.school.name}</a>
-          {' / '}
-          <a href={profile.department.url} target="_blank" rel="noreferrer">{profile.department.name}</a>
-        </>
-      ),
-      wide: true,
-    },
-    { label: '生日', value: `2007/06/17（${getAge(profile.birthday)} 歲）` },
-    { label: '星座', value: profile.zodiac },
-    { label: 'MBTI', value: profile.mbti },
-    { label: '旅行', value: profile.travel },
-    { label: '興趣', value: profile.hobbies, wide: true },
-  ]
-
+export function Awards() {
   return (
-    <section id="about" className="section">
-      <SectionHead eyebrow="About me" title="關於我" />
-      <div className="about">
-        <div className="avatar reveal">
-          <img src={`${import.meta.env.BASE_URL}image/owo.jpg`} alt={profile.nameZh} />
-        </div>
-        <div>
-          <p className="about-intro reveal">{profile.intro}</p>
-          <div className="info-grid">
-            {info.map((item, i) => (
-              <div
-                key={item.label}
-                className={`card info-item reveal ${item.wide ? 'info-item--wide' : ''}`}
-                style={{ '--d': i }}
-              >
-                <p className="info-label">{item.label}</p>
-                <p className="info-value">{item.value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+    <section id="awards" className="block">
+      <h2>競賽經歷</h2>
+      <ul className="awards">
+        {awards.map((award) => (
+          <li key={award.title}>
+            <a className="award" href={award.url} target="_blank" rel="noreferrer">
+              <span className={`stamp hand ${award.first ? 'stamp--first' : ''}`}>
+                <b>{award.rank}</b>
+                <small>{award.year}</small>
+              </span>
+              <span className="award-text">
+                <b>{award.title}</b>
+                <span>{award.group}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+// 作品做成車票，整張都可以點
+function Ticket({ project, number }) {
+  return (
+    <a
+      className="ticket"
+      style={{ '--c': project.color }}
+      href={project.url}
+      target="_blank"
+      rel="noreferrer"
+    >
+      <span className="tk-main">
+        <b className="tk-title">{project.title}</b>
+        <span className="tk-desc">{project.description}</span>
+        <span className="tk-info">
+          <span><small>負責</small>{project.role}</span>
+          <span><small>備註</small>{project.tags.join('、')}</span>
+        </span>
+      </span>
+      <span className="tk-stub">
+        <b aria-hidden="true">{String(number).padStart(2, '0')}</b>
+        <span className="tk-bar" aria-hidden="true" />
+        <span className="tk-go">{project.action}</span>
+      </span>
+    </a>
+  )
+}
+
+export function Projects() {
+  return (
+    <section id="projects" className="block">
+      <h2>做過的東西</h2>
+      <div className="tickets">
+        {projects.map((project, i) => (
+          <Ticket key={project.title} project={project} number={i + 1} />
+        ))}
       </div>
     </section>
   )
@@ -93,83 +147,16 @@ export function About() {
 
 export function Skills() {
   return (
-    <section id="skills" className="section">
-      <SectionHead eyebrow="Skills" title="我會的東西" />
-      <div className="skills-grid">
-        {skills.map((group, i) => (
-          <div key={group.title} className="card skill-card reveal" style={{ '--d': i }}>
-            <span className="skill-icon" aria-hidden="true">
-              <group.icon size={24} strokeWidth={1.75} />
-            </span>
+    <section id="skills" className="block">
+      <h2>我會的東西</h2>
+      <div className="notes">
+        {skills.map((group) => (
+          <div key={group.title} className="note" style={{ '--c': group.color }}>
             <h3>{group.title}</h3>
-            <p>{group.description}</p>
-            <ul className="chips">
-              {group.items.map((item) => (
-                <li key={item} className="chip">{item}</li>
-              ))}
+            <p className="hand">{group.description}</p>
+            <ul>
+              {group.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-// 作品卡片：滑鼠移動時會 3D 傾斜，並有光暈跟著游標
-function ProjectCard({ project }) {
-  const ref = useRef(null)
-
-  const handleMove = (e) => {
-    if (e.pointerType !== 'mouse') return
-    const el = ref.current
-    const rect = el.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width
-    const y = (e.clientY - rect.top) / rect.height
-    el.style.setProperty('--rx', `${(0.5 - y) * 10}deg`)
-    el.style.setProperty('--ry', `${(x - 0.5) * 10}deg`)
-    el.style.setProperty('--gx', `${x * 100}%`)
-    el.style.setProperty('--gy', `${y * 100}%`)
-  }
-
-  const handleLeave = () => {
-    ref.current.style.setProperty('--rx', '0deg')
-    ref.current.style.setProperty('--ry', '0deg')
-  }
-
-  return (
-    <article ref={ref} className="card project-card" onPointerMove={handleMove} onPointerLeave={handleLeave}>
-      {project.role && <span className="project-role">{project.role}</span>}
-      <h3>{project.title}</h3>
-      <p>{project.description}</p>
-      <ul className="chips chips--small">
-        {project.tags.map((tag) => (
-          <li key={tag} className="chip">{tag}</li>
-        ))}
-      </ul>
-      <div className="project-links">
-        {project.demo && (
-          <a href={project.demo} target="_blank" rel="noreferrer">
-            前往網站 <ArrowUpRight size={16} />
-          </a>
-        )}
-        {project.repo && (
-          <a href={project.repo} target="_blank" rel="noreferrer">
-            <GithubIcon size={16} /> GitHub
-          </a>
-        )}
-      </div>
-    </article>
-  )
-}
-
-export function Projects() {
-  return (
-    <section id="projects" className="section">
-      <SectionHead eyebrow="Projects" title="作品集" />
-      <div className="projects-grid">
-        {projects.map((project, i) => (
-          <div key={project.title} className="reveal" style={{ '--d': i }}>
-            <ProjectCard project={project} />
           </div>
         ))}
       </div>
@@ -179,23 +166,20 @@ export function Projects() {
 
 export function Friends() {
   return (
-    <section id="friends" className="section">
-      <SectionHead eyebrow="Friends" title="友達のWeb" />
-      <div className="friends-grid">
-        {friends.map((friend, i) => (
+    <section id="friends" className="block">
+      <h2>友達のWeb</h2>
+      <div className="tags">
+        {friends.map((friend) => (
           <a
             key={friend.url}
+            className="tag"
+            style={{ '--c': friend.color }}
             href={friend.url}
             target="_blank"
             rel="noreferrer"
-            className={`card friend-card reveal ${friend.gradient ? 'friend-card--gradient' : ''}`}
-            style={{ '--friend-color': friend.color, '--d': i }}
           >
-            <span className="friend-avatar" aria-hidden="true">{friend.name[0]}</span>
-            <span className="friend-text">
-              <span className="friend-name">{friend.name}</span>
-              <span className="friend-url">{friend.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
-            </span>
+            <b>{friend.name}</b>
+            <span>{friend.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
           </a>
         ))}
       </div>
@@ -205,26 +189,28 @@ export function Friends() {
 
 export function Contact() {
   return (
-    <section id="contact" className="section">
-      <div className="card contact reveal">
-        <p className="section-eyebrow">Contact</p>
-        <h2 className="contact-title">
-          一起<span className="gradient-text">聊聊</span>吧！
-        </h2>
-        <p className="contact-text">不管是程式、日文、料理還是哲學問題，都歡迎來找我聊天。</p>
-        <div className="btn-row btn-row--center">
-          {socials.map((social, i) => (
-            <a
-              key={social.label}
-              href={social.url}
-              target={social.url.startsWith('mailto:') ? undefined : '_blank'}
-              rel="noreferrer"
-              className={`btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}`}
-            >
-              {social.icon && <social.icon size={18} />}
-              {social.label}
-            </a>
-          ))}
+    <section id="contact" className="block">
+      <h2>寄張明信片給我</h2>
+      <div className="postcard">
+        <p className="pc-msg hand">不管是程式、日文、料理還是哲學問題，都歡迎來找我聊天。</p>
+        <div className="pc-side">
+          <span className="pc-stamp hand" aria-hidden="true">宥</span>
+          <dl>
+            {socials.map((social) => (
+              <div key={social.label}>
+                <dt>{social.label}</dt>
+                <dd>
+                  <a
+                    href={social.url}
+                    target={social.url.startsWith('mailto:') ? undefined : '_blank'}
+                    rel="noreferrer"
+                  >
+                    {social.text}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
@@ -234,7 +220,8 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="footer">
-      © {new Date().getFullYear()} {profile.name}（{profile.nameZh}）· Built with React + Vite
+      <Scenery />
+      <p>© {new Date().getFullYear()} {profile.nameZh} {profile.name}</p>
     </footer>
   )
 }

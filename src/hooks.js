@@ -10,30 +10,6 @@ export function useNow(interval = 1000) {
   return now
 }
 
-// 有 .reveal class 的元素捲到畫面上時，加上 .is-visible 觸發淡入動畫
-export function useReveal() {
-  useEffect(() => {
-    const elements = document.querySelectorAll('.reveal')
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'))
-      return
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.15 },
-    )
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-}
-
 // 回傳目前畫面中間是哪個區塊的 id，用來標示導覽列
 export function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0])

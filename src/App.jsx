@@ -1,12 +1,10 @@
 import { useEffect } from 'react'
 import './App.css'
-import Background from './components/Background'
 import Navbar from './components/Navbar'
-import { Hero, About, Skills, Projects, Friends, Contact, Footer } from './components/Sections'
-import { useReveal, useTabTitle } from './hooks'
+import { Hero, Awards, Projects, Skills, Friends, Contact, Footer } from './components/Sections'
+import { useTabTitle } from './hooks'
 
 export default function App() {
-  useReveal()
   useTabTitle('宥成の個網', '你怎麼拋棄我了:(')
 
   // 網址帶 #projects 之類的錨點時，等內容渲染完再捲過去
@@ -17,13 +15,12 @@ export default function App() {
 
   return (
     <>
-      <Background />
       <Navbar />
-      <main>
+      <main className="page">
         <Hero />
-        <About />
-        <Skills />
+        <Awards />
         <Projects />
+        <Skills />
         <Friends />
         <Contact />
       </main>
