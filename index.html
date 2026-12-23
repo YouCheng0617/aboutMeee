@@ -1,17 +1,26 @@
 <!doctype html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="宥成 youcheng 的個人網站：競賽經歷、作品、技能與聯絡方式。" />
-    <meta name="theme-color" content="#fff7ec" />
+    <meta name="theme-color" content="#1b1512" />
+    <script>
+      // 在畫面出現前就決定深淺色，才不會閃一下。預設深色，有選過就用上次的
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#fff7ec'
+        }
+      } catch { /* 瀏覽器不給用 localStorage 就維持深色 */ }
+    </script>
     <title>宥成の個網</title>
     <link rel="icon" href="./image/icon1.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/aboutMeee/assets/index-Bo94E7i1.js"></script>
-    <link rel="stylesheet" crossorigin href="/aboutMeee/assets/index-DPXY2VcY.css">
+    <script type="module" crossorigin src="/aboutMeee/assets/index-C4qW2dXs.js"></script>
+    <link rel="stylesheet" crossorigin href="/aboutMeee/assets/index-BfN-V7Jr.css">
   </head>
   <body>
     <!--偷看我的代碼幹嘛，我寫得很爛也要看QAQ-->
